@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling", "uv-dynamic-versioning"]
+build-backend = "hatchling.build"
+
+[project]
+name = "PyBkp"
+dynamic = ["version"]
+description = """Backups Made Easy!"""
+readme = "README.md"
+license = "MIT"
+license-files = ["LICEN[CS]E*"]
+requires-python = ">=3.14"
+keywords = ["bitbytelab", "pybkp", "pybackup", "backup", "python backup", "endpoint backup", "remote backup"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+authors = [
+  { name = "Hasan Rasel", email = "rrss.mahmud@gmail.com" },
+]
+
+maintainers = [
+  { name = "Hasan Rasel", email = "rrss.mahmud@gmail.com" },
+]
+
+[project.urls]
+Homepage = "https://PyBkp.github.io/"
+GitHub = "https://github.com/bitbytelab/PyBkp"
+PyPI = "https://pypi.org/project/PyBkp/"
+
+Author-GitHub = "https://github.com/rsmahmud"
+Author-LinkedIn = "https://www.linkedin.com/in/rsmahmud"
+Author-Portfolio = "https://rsmahmud.github.io/"
+
+[tool.hatch.version]
+source = "uv-dynamic-versioning"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+sources = ["src"]
+only-include = ["src/pybkp"]
+
+[tool.hatch.build.targets.sdist]
+only-include = [
+    "docs",
+    "examples",
+    "src",
+    "tests",
+    "README.md",
+    "pyproject.toml",
+    "ruff.toml"
+]
